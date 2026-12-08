@@ -41,9 +41,42 @@ It enables users to post updates, follow others, chat in real time, form groups,
 - Incoming call popup
 - Accept / reject call flow
 
-### 🔔 Notifications
+### 🔔 Notification Service
 
-- Follow notifications
+The Notification Service is responsible for managing user notifications in FarmKonnect. It follows an event-driven architecture using **Apache Kafka** to process notification events asynchronously.
+
+### Responsibilities
+
+- Listens for follow events published by the User Service through Kafka.
+- Identifies the user who initiated the follow action and the user who receives the notification.
+- Creates a notification record when a follow event is consumed.
+- Stores notification data in MongoDB.
+- Maintains notification information such as sender ID, recipient ID, notification type, message, read status, and creation timestamp.
+
+### Event-Driven Workflow
+
+1. User A follows User B.
+2. The User Service publishes a follow event to a Kafka topic.
+3. The Notification Service consumes the event asynchronously.
+4. The consumer extracts the sender and recipient information.
+5. A notification document is created and saved in MongoDB.
+
+### Why Kafka?
+
+Kafka enables asynchronous communication between microservices. The User Service does not need to wait for notification processing to finish before completing the follow operation.
+
+This approach provides:
+
+- Loose coupling between services.
+- Independent notification processing.
+- Reliable event storage and consumption.
+- Better scalability as notification traffic increases.
+
+### Technology Used
+
+- Apache Kafka – Event publishing and consumption.
+- Spring Boot – Notification service implementation.
+- MongoDB – Notification persistence.
 
 
 ## Microservice Architecture
