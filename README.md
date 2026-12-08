@@ -41,6 +41,36 @@ It enables users to post updates, follow others, chat in real time, form groups,
 - Incoming call popup
 - Accept / reject call flow
 
+### 🔔 Notifications
+
+- Event-driven notification processing using Apache Kafka.
+- Automatically generates notifications when a user follows another user.
+- Consumes follow events published by the Follow/User Service.
+- Stores notification records in MongoDB.
+- Maintains notification details, including sender, recipient, notification type, message, read status, and creation timestamp.
+- Separates notification processing from the main user-following workflow through asynchronous communication.
+  
+## Microservice Architecture
+
+FarmKonnect is built using a microservice architecture for scalability and maintainability.
+Backend Services
+
+  auth-service → Authentication & JWT
+
+  user-service → User profiles, followers, suggestions
+
+  post-service → Posts, likes, saves
+
+  chat-service → Messaging, groups, presence, WebSocket
+
+  notification-service → Notifications
+
+  story-service → Stories
+
+  api-gateway → Central request routing
+
+  eureka-server → Service discovery
+
 ### 🔔 Notification Service
 
 The Notification Service is responsible for managing user notifications in FarmKonnect. It follows an event-driven architecture using **Apache Kafka** to process notification events asynchronously.
@@ -77,28 +107,6 @@ This approach provides:
 - Apache Kafka – Event publishing and consumption.
 - Spring Boot – Notification service implementation.
 - MongoDB – Notification persistence.
-
-
-## Microservice Architecture
-
-FarmKonnect is built using a microservice architecture for scalability and maintainability.
-Backend Services
-
-  auth-service → Authentication & JWT
-
-  user-service → User profiles, followers, suggestions
-
-  post-service → Posts, likes, saves
-
-  chat-service → Messaging, groups, presence, WebSocket
-
-  notification-service → Notifications
-
-  story-service → Stories
-
-  api-gateway → Central request routing
-
-  eureka-server → Service discovery
 
 ## Communication
 
